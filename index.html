@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old School Barber | Barbearia em São Paulo</title>
+    <meta name="description" content="Barbearia clássica em São Paulo. Corte, barba, sobrancelha. Atmosfera retrô com profissionalismo. Agende online agora!">
+    <meta name="theme-color" content="#1A1A1A">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1A1A1A;
+            --secondary: #B87333;
+            --accent: #D4A574;
+            --light: #F5E6D3;
+            --bg: #2D2D2D;
+            --text: #2A2A2A;
+            --text-light: #666666;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            font-family: 'Bebas Neue', sans-serif;
+            color: var(--secondary);
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-header {
+            background: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-header:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #252525 100%);
+            color: white;
+            padding: 100px 2rem 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '✂️';
+            position: absolute;
+            top: 10%;
+            right: 10%;
+            font-size: 8rem;
+            opacity: 0.05;
+        }
+
+        .hero::after {
+            content: '💈';
+            position: absolute;
+            bottom: 10%;
+            left: 5%;
+            font-size: 6rem;
+            opacity: 0.05;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 .highlight {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--secondary);
+            border-radius: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ===== SERVICOS ===== */
+        .servicos {
+            padding: 100px 2rem;
+            background: white;
+        }
+
+        .servicos-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .servico-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 0;
+            border: 3px solid var(--secondary);
+            transition: all 0.3s;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .servico-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(184, 115, 51, 0.2);
+        }
+
+        .servico-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .servico-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .servico-tempo {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+        }
+
+        .servico-preco {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .servico-descricao {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ===== SOBRE ===== */
+        .sobre {
+            padding: 100px 2rem;
+            background: var(--primary);
+            color: white;
+        }
+
+        .sobre-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .sobre-text h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--secondary);
+        }
+
+        .sobre-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .sobre-illustration {
+            font-size: 6rem;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        /* ===== BARBEIROS ===== */
+        .barbeiros {
+            padding: 100px 2rem;
+            background: white;
+        }
+
+        .barbeiros-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .barbeiros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .barbeiro-card {
+            background: var(--light);
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .barbeiro-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(184, 115, 51, 0.2);
+        }
+
+        .barbeiro-foto {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #1A1A1A 0%, #B87333 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .barbeiro-info {
+            padding: 1.5rem;
+        }
+
+        .barbeiro-nome {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .barbeiro-especialidade {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* ===== GALERIA ===== */
+        .galeria {
+            padding: 100px 2rem;
+            background: var(--light);
+        }
+
+        .galeria-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .galeria-item {
+            position: relative;
+            border-radius: 0;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out;
+            border: 2px solid var(--secondary);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .galeria-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 26, 26, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .galeria-item:hover .galeria-overlay {
+            opacity: 1;
+        }
+
+        .galeria-overlay span {
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* ===== DEPOIMENTOS ===== */
+        .depoimentos {
+            padding: 100px 2rem;
+            background: white;
+        }
+
+        .depoimentos-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .depoimento-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 0;
+            border-left: 4px solid var(--secondary);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .depoimento-stars {
+            color: #FFD700;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .depoimento-texto {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .depoimento-autor {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        /* ===== AGENDAMENTO ===== */
+        .agendamento {
+            padding: 100px 2rem;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .agendamento-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .agendamento h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .agendamento p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .agendamento-botoes {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== INSTAGRAM ===== */
+        .instagram {
+            padding: 100px 2rem;
+            background: var(--light);
+        }
+
+        .instagram-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .instagram-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .instagram-header a {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .instagram-header a:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .instagram-card {
+            background: var(--primary);
+            border-radius: 0;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--secondary);
+        }
+
+        .instagram-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== LOCALIZACAO ===== */
+        .localizacao {
+            padding: 100px 2rem;
+            background: white;
+        }
+
+        .localizacao-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .localizacao-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .localizacao-info h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .localizacao-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .localizacao-item strong {
+            color: var(--primary);
+        }
+
+        .localizacao-item p {
+            color: var(--text-light);
+            margin-top: 0.3rem;
+        }
+
+
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .footer-section p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(184, 115, 51, 0.3);
+            padding-top: 1.5rem;
+            text-align: center;
+            opacity: 0.8;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                padding: 60px 1.5rem 50px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+            }
+
+            .servicos,
+            .sobre,
+            .barbeiros,
+            .galeria,
+            .depoimentos,
+            .agendamento,
+            .instagram,
+            .localizacao {
+                padding: 60px 1.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .sobre-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .sobre-illustration {
+                font-size: 4rem;
+            }
+
+            .localizacao-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .mapa {
+                height: 300px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            nav {
+                gap: 0.8rem;
+            }
+
+            nav a {
+                display: none;
+            }
+
+            .cta-header {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.75rem;
+            }
+
+            .hero {
+                padding: 50px 1rem 40px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .servico-card,
+            .depoimento-card {
+                padding: 1.5rem;
+            }
+
+            .barbeiro-foto {
+                height: 200px;
+                font-size: 2rem;
+            }
+
+            .agendamento-botoes {
+                flex-direction: column;
+            }
+        }
+
+        /* ===== FONTS ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700;900&display=swap');
+
+        /* ===== ACESSIBILIDADE ===== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">OLD SCHOOL BARBER</div>
+            <nav>
+                <a href="#servicos">Serviços</a>
+                <a href="#barbeiros">Barbeiros</a>
+                <a href="#galeria">Galeria</a>
+                <a href="#instagram">Instagram</a>
+                <a href="#contato" class="cta-header">Agendar</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Corte de <span class="highlight">precisão</span>, não rotina</h1>
+            <p>Barbearia clássica com atmosfera retrô. Aqui você encontra profissionalismo, qualidade e um bom papo.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5511999999999?text=Ola!%20Gostaria%20de%20agendar%20um%20corte%20na%20Old%20School%20Barber" class="btn-primary">Agendar Agora</a>
+                <a href="#servicos" class="btn-secondary">Conheça nossos serviços</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICOS -->
+    <section class="servicos" id="servicos">
+        <div class="servicos-container">
+            <div class="section-title">
+                <h2>Nossos Serviços</h2>
+                <p>Qualidade profissional com preço justo</p>
+            </div>
+
+            <div class="servicos-grid">
+                <div class="servico-card">
+                    <div class="servico-icon">✂️</div>
+                    <h3>Corte Masculino</h3>
+                    <div class="servico-tempo">⏱️ 30 minutos</div>
+                    <div class="servico-preco">R$ 55,00</div>
+                    <p class="servico-descricao">Corte clássico ou moderno. Design de barba e finalização com linha.</p>
+                </div>
+
+                <div class="servico-card">
+                    <div class="servico-icon">🧔</div>
+                    <h3>Barba Completa</h3>
+                    <div class="servico-tempo">⏱️ 25 minutos</div>
+                    <div class="servico-preco">R$ 40,00</div>
+                    <p class="servico-descricao">Barbear, desenho de barba e tratamento com produtos de qualidade.</p>
+                </div>
+
+                <div class="servico-card">
+                    <div class="servico-icon">💈</div>
+                    <h3>Corte + Barba</h3>
+                    <div class="servico-tempo">⏱️ 50 minutos</div>
+                    <div class="servico-preco">R$ 85,00</div>
+                    <p class="servico-descricao">Combo especial: corte, barba e aparência impecável de saída.</p>
+                </div>
+
+                <div class="servico-card">
+                    <div class="servico-icon">👁️</div>
+                    <h3>Design de Sobrancelha</h3>
+                    <div class="servico-tempo">⏱️ 15 minutos</div>
+                    <div class="servico-preco">R$ 25,00</div>
+                    <p class="servico-descricao">Design e depilação de sobrancelha com precisão.</p>
+                </div>
+
+                <div class="servico-card">
+                    <div class="servico-icon">💆</div>
+                    <h3>Massage & Relaxamento</h3>
+                    <div class="servico-tempo">⏱️ 20 minutos</div>
+                    <div class="servico-preco">R$ 35,00</div>
+                    <p class="servico-descricao">Massagem no rosto e couro cabeludo. Relaxamento garantido.</p>
+                </div>
+
+                <div class="servico-card">
+                    <div class="servico-icon">🎩</div>
+                    <h3>Pigmentação de Barba</h3>
+                    <div class="servico-tempo">⏱️ 35 minutos</div>
+                    <div class="servico-preco">R$ 50,00</div>
+                    <p class="servico-descricao">Disfarçar fios brancos com produtos profissionais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="sobre" id="sobre">
+        <div class="sobre-container">
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <h2>Sobre Nós</h2>
+                    <p>Fundada em 2010, Old School Barber nasceu da paixão por barbearia de qualidade. Nossa missão é oferecer não apenas um corte e uma barba bem feitos, mas também um espaço acolhedor onde você possa relaxar.</p>
+                    <p>Com mais de uma década de experiência, nos especializamos em técnicas clássicas mantidas vivas. Cada barbeiro aqui é treinado para entender o que você busca e executar com precisão.</p>
+                    <p>Aqui, você não é apenas cliente. Você é parte da comunidade Old School.</p>
+                </div>
+
+                <div class="sobre-illustration">
+                    💈 🎩 ✂️
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BARBEIROS -->
+    <section class="barbeiros" id="barbeiros">
+        <div class="barbeiros-container">
+            <div class="section-title">
+                <h2>Nossos Barbeiros</h2>
+                <p>Profissionais experientes e apaixonados</p>
+            </div>
+
+            <div class="barbeiros-grid">
+                <div class="barbeiro-card">
+                    <div class="barbeiro-foto">🧔‍♂️</div>
+                    <div class="barbeiro-info">
+                        <div class="barbeiro-nome">Marcus Silva</div>
+                        <div class="barbeiro-especialidade">Mestre Barbeiro - 15 anos de experiência</div>
+                    </div>
+                </div>
+
+                <div class="barbeiro-card">
+                    <div class="barbeiro-foto">💇‍♂️</div>
+                    <div class="barbeiro-info">
+                        <div class="barbeiro-nome">Felipe Santos</div>
+                        <div class="barbeiro-especialidade">Especialista em Design de Barba</div>
+                    </div>
+                </div>
+
+                <div class="barbeiro-card">
+                    <div class="barbeiro-foto">✂️</div>
+                    <div class="barbeiro-info">
+                        <div class="barbeiro-nome">Lucas Oliveira</div>
+                        <div class="barbeiro-especialidade">Cortes Modernos & Clássicos</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="galeria" id="galeria">
+        <div class="galeria-container">
+            <div class="section-title">
+                <h2>Nossos Trabalhos</h2>
+                <p>Veja os resultados que criamos</p>
+            </div>
+
+            <div class="galeria-grid">
+                <div class="galeria-item">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1A1A1A 0%, #B87333 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">✂️</div>
+                    <div class="galeria-overlay">
+                        <span>👀</span>
+                    </div>
+                </div>
+
+                <div class="galeria-item">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #2D2D2D 0%, #D4A574 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🧔</div>
+                    <div class="galeria-overlay">
+                        <span>👀</span>
+                    </div>
+                </div>
+
+                <div class="galeria-item">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1A1A1A 0%, #B87333 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">💈</div>
+                    <div class="galeria-overlay">
+                        <span>👀</span>
+                    </div>
+                </div>
+
+                <div class="galeria-item">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #3A3A3A 0%, #D4A574 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🎩</div>
+                    <div class="galeria-overlay">
+                        <span>👀</span>
+                    </div>
+                </div>
+
+                <div class="galeria-item">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1A1A1A 0%, #B87333 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">💈</div>
+                    <div class="galeria-overlay">
+                        <span>👀</span>
+                    </div>
+                </div>
+
+                <div class="galeria-item">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #2D2D2D 0%, #D4A574 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">✂️</div>
+                    <div class="galeria-overlay">
+                        <span>👀</span>
+                    </div>
+                </div>
+
+                <div class="galeria-item">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1A1A1A 0%, #B87333 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🧔</div>
+                    <div class="galeria-overlay">
+                        <span>👀</span>
+                    </div>
+                </div>
+
+                <div class="galeria-item">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #3A3A3A 0%, #D4A574 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">👑</div>
+                    <div class="galeria-overlay">
+                        <span>👀</span>
+                    </div>
+                </div>
+
+                <div class="galeria-item">
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #1A1A1A 0%, #B87333 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem;">💇</div>
+                    <div class="galeria-overlay">
+                        <span>👀</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="depoimentos" id="depoimentos">
+        <div class="depoimentos-container">
+            <div class="section-title">
+                <h2>O que Falam de Nós</h2>
+                <p>Avaliações reais de nossos clientes</p>
+            </div>
+
+            <div class="depoimentos-grid">
+                <div class="depoimento-card">
+                    <div class="depoimento-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="depoimento-texto">"Melhor barbearia que frequento! O Marcus é um mestre no que faz. Corte impecável, ambiente acolhedor. Voltei no outro dia!"</p>
+                    <div class="depoimento-autor">— João Pedro</div>
+                </div>
+
+                <div class="depoimento-card">
+                    <div class="depoimento-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="depoimento-texto">"Encontrei a minha barbearia de confiança! Cada detalhe é feito com cuidado. O papo bom com os barbeiros torna a visita ainda melhor."</p>
+                    <div class="depoimento-autor">— Carlos Alberto</div>
+                </div>
+
+                <div class="depoimento-card">
+                    <div class="depoimento-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="depoimento-texto">"Recomendo muito! Os barbeiros aqui sabem ouvir o que você quer e executam com precisão. Voltarei com certeza!"</p>
+                    <div class="depoimento-autor">— Ricardo Gomes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AGENDAMENTO -->
+    <section class="agendamento" id="agendamento">
+        <div class="agendamento-container">
+            <h2>Pronto para um corte de precisão? 💈</h2>
+            <p>Agende seu horário agora mesmo ou venha sem compromisso. Aqui em Old School não temos fila de espera longa.</p>
+            <div class="agendamento-botoes">
+                <a href="https://wa.me/5511999999999?text=Ola!%20Gostaria%20de%20agendar%20um%20corte%20na%20Old%20School%20Barber" class="btn-primary">Agendar pelo WhatsApp</a>
+                <a href="tel:+551133334444" class="btn-primary">Ligar Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="instagram" id="instagram">
+        <div class="instagram-container">
+            <div class="section-title">
+                <h2>Siga Nossa Vibe</h2>
+                <p>Acompanhe dicas, fotos e novidades</p>
+                <a href="https://instagram.com/oldschoolbarber" target="_blank">📱 Seguir no Instagram</a>
+            </div>
+
+            <div class="instagram-grid">
+                <div class="instagram-card">
+                    <div class="instagram-card-icon">📸</div>
+                    <p style="font-size: 0.9rem;">@oldschoolbarber</p>
+                </div>
+                <div class="instagram-card">
+                    <div class="instagram-card-icon">✂️</div>
+                    <p style="font-size: 0.9rem;">Dicas de barba</p>
+                </div>
+                <div class="instagram-card">
+                    <div class="instagram-card-icon">🧔</div>
+                    <p style="font-size: 0.9rem;">Trabalhos</p>
+                </div>
+                <div class="instagram-card">
+                    <div class="instagram-card-icon">💈</div>
+                    <p style="font-size: 0.9rem;">Novidades</p>
+                </div>
+                <div class="instagram-card">
+                    <div class="instagram-card-icon">👑</div>
+                    <p style="font-size: 0.9rem;">Estilo</p>
+                </div>
+                <div class="instagram-card">
+                    <div class="instagram-card-icon">🎩</div>
+                    <p style="font-size: 0.9rem;">Comunidade</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALIZACAO -->
+    <section class="localizacao" id="contato">
+        <div class="localizacao-container">
+            <div class="section-title" style="margin-bottom: 2rem;">
+                <h2>Nos Encontre</h2>
+                <p>Localização, horário e contato</p>
+            </div>
+
+            <div class="localizacao-grid">
+                <div class="localizacao-info">
+                    <h3>Informações de Contato</h3>
+
+                    <div class="localizacao-item">
+                        <strong>📍 Endereço</strong>
+                        <p>Rua Augusta, 2.500<br>Centro, São Paulo - SP</p>
+                    </div>
+
+                    <div class="localizacao-item">
+                        <strong>📞 Telefone</strong>
+                        <p><a href="tel:+551133334444" style="color: inherit; text-decoration: none;">(11) 3333-4444</a></p>
+                    </div>
+
+                    <div class="localizacao-item">
+                        <strong>💬 WhatsApp</strong>
+                        <p><a href="https://wa.me/5511999999999" style="color: inherit; text-decoration: none;">(11) 99999-9999</a></p>
+                    </div>
+
+                    <div class="localizacao-item">
+                        <strong>🕐 Horário de Funcionamento</strong>
+                        <p>Segunda a Sexta: 9h às 20h<br>Sábado: 9h às 18h<br>Domingo: Fechado</p>
+                    </div>
+
+                    <div class="localizacao-item">
+                        <strong>📋 Política de Agendamento</strong>
+                        <p>Cancelamentos com 24h de antecedência não geram multa. Andamos por ordem de chegada nos fins de semana. Atrasos acima de 15 minutos podem resultar em remarcação.</p>
+                    </div>
+                </div>
+
+                <div class="localizacao-info" style="background: var(--primary); color: white; padding: 2rem; border-radius: 0; border: 3px solid var(--secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                    <h3 style="color: var(--secondary); margin-bottom: 1.5rem;">📍 Nos Encontre</h3>
+                    <p style="font-size: 1.1rem; margin-bottom: 1.5rem; line-height: 1.8;">
+                        <strong>Rua Augusta, 2.500</strong><br>
+                        Centro, São Paulo - SP<br>
+                        <br>
+                        <span style="font-size: 0.95rem;">A poucos minutos do metrô Consolação</span>
+                    </p>
+                    <a href="https://www.google.com/maps/search/Rua+Augusta+2500+Centro+São+Paulo" target="_blank" style="background: var(--secondary); color: white; padding: 0.8rem 2rem; text-decoration: none; font-weight: 700; margin-top: 1rem; border-radius: 0; display: inline-block; transition: all 0.3s;">
+                        Abrir no Google Maps →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>OLD SCHOOL BARBER</h3>
+                <p>Barbearia clássica com atmosfera retrô. Corte de precisão, não rotina.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <p><a href="#servicos">Serviços</a></p>
+                <p><a href="#barbeiros">Barbeiros</a></p>
+                <p><a href="#galeria">Galeria</a></p>
+                <p><a href="#instagram">Instagram</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>📞 <a href="tel:+551133334444">(11) 3333-4444</a></p>
+                <p>💬 <a href="https://wa.me/5511999999999">(11) 99999-9999</a></p>
+                <p>📍 Rua Augusta, 2.500</p>
+                <p>São Paulo - SP</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Old School Barber. Todos os direitos reservados. | Desenvolvido com ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // JSON-LD para SEO
+        const schemaData = {
+            "@context": "https://schema.org",
+            "@type": "HairSalon",
+            "name": "Old School Barber",
+            "description": "Barbearia clássica em São Paulo. Corte, barba e serviços de qualidade com atmosfera retrô.",
+            "url": "https://oldschoolbarber.com.br",
+            "telephone": "+5511333344444",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Rua Augusta, 2.500",
+                "addressLocality": "São Paulo",
+                "addressRegion": "SP",
+                "postalCode": "01305-100",
+                "addressCountry": "BR"
+            },
+            "areaServed": "São Paulo",
+            "sameAs": [
+                "https://instagram.com/oldschoolbarber"
+            ]
+        };
+
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(schemaData);
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>
